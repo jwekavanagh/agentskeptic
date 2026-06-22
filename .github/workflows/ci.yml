@@ -24,7 +24,7 @@ jobs:
     outputs:
       mode: ${{ steps.pick.outputs.mode }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v5
         env:
           NODE_OPTIONS: "--disable-warning=DEP0040"
@@ -38,7 +38,7 @@ jobs:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - uses: ./.github/actions/setup-node-npm
@@ -55,7 +55,7 @@ jobs:
       security-events: write
       actions: read
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/setup-node-npm
       - name: CodeQL remediation grep invariants
         shell: bash
@@ -118,7 +118,7 @@ jobs:
       STRIPE_OVERAGE_BUSINESS: price_ci_ov_b
       CRON_SECRET: ci_cron_secret_placeholder_32chars_min
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: Assert workflow Postgres URLs use localhost only (static scan)
         run: node scripts/assert-ci-workflows-database-url-hosts.mjs
       - name: Assert job env Postgres URLs are localhost (runtime; requires core + telemetry)
@@ -135,7 +135,7 @@ jobs:
     if: needs.ci_scope.outputs.mode == 'full'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: Replay merge gate via compose (cold repro)
         run: npm run replay:verification
 
@@ -144,7 +144,7 @@ jobs:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - uses: ./.github/actions/setup-node-npm
@@ -171,7 +171,7 @@ jobs:
           --health-timeout 5s
           --health-retries 5
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/setup-node-npm
       - uses: actions/setup-python@v6
         with:
@@ -215,7 +215,7 @@ jobs:
           done
           echo "Full CI gate satisfied."
 
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         if: needs.ci_scope.outputs.mode == 'light'
 
       - name: Assert workflow Postgres URLs use localhost only (static scan)
